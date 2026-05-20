@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ética General — Guía de Estudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f9f8f5;
+  --white: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --border: #e0ddd6;
+  --accent: #2c5f8a;
+  --accent-light: #e8f0f7;
+  --accent2: #7a4f2d;
+  --accent2-light: #f5ede4;
+  --green: #2d6a4f;
+  --green-light: #e8f3ee;
+  --red: #8a2c2c;
+  --red-light: #f7e8e8;
+  --gold: #8a6f2c;
+  --gold-light: #f7f0e0;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--white);
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav button {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: .85rem 1.1rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s;
+  flex-shrink: 0;
+}
+nav button:hover { color: var(--accent); }
+nav button.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+/* ── LAYOUT ── */
+.section { display: none; max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.section.visible { display: block; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 2rem 2.5rem;
+  text-align: center;
+}
+.hero-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .75rem;
+}
+.hero h1 {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: .6rem;
+  line-height: 1.2;
+}
+.hero p { color: var(--muted); max-width: 500px; margin: 0 auto; font-size: 14px; }
+.hero-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; margin-top: 1.25rem; }
+.pill {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: .25rem .75rem;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── UNIT HEADER ── */
+.unit-header { margin-bottom: 1.75rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+.unit-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+.unit-header h2 { font-family: 'Lora', serif; font-size: 1.7rem; font-weight: 600; line-height: 1.2; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1rem;
+}
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: .85rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── DEFINITIONS ── */
+.def {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: .65rem 1rem;
+  margin: .6rem 0;
+  font-size: 14px;
+}
+.def strong { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: .2rem; }
+
+.def-amber { background: var(--gold-light); border-color: var(--gold); }
+.def-amber strong { color: var(--gold); }
+
+.def-green { background: var(--green-light); border-color: var(--green); }
+.def-green strong { color: var(--green); }
+
+/* ── HIGHLIGHT ── */
+.highlight {
+  background: var(--accent-light);
+  border: 1px solid #c5d9eb;
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+  margin: .75rem 0;
+  font-size: 14px;
+}
+.highlight.amber { background: var(--gold-light); border-color: #d4b97a; }
+.highlight.green { background: var(--green-light); border-color: #8cbfaa; }
+.highlight.red { background: var(--red-light); border-color: #d4908a; }
+
+/* ── TABLE ── */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: .75rem 0; }
+.tbl th {
+  background: var(--bg);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: .55rem .75rem;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+.tbl td { padding: .55rem .75rem; border: 1px solid var(--border); vertical-align: top; }
+.tbl tr:nth-child(even) td { background: #fafafa; }
+
+/* ── GRID ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: .75rem 0; }
+@media(max-width:580px) { .g2 { grid-template-columns: 1fr; } }
+
+/* ── LIST ── */
+ul.cl { list-style: none; padding: 0; }
+ul.cl li { padding: .3rem 0 .3rem 1.25rem; position: relative; font-size: 14px; }
+ul.cl li::before { content: '—'; position: absolute; left: 0; color: var(--muted); }
+
+/* ── ACCORDION ── */
+.acc { margin-bottom: .5rem; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.acc-trigger {
+  width: 100%;
+  background: var(--white);
+  border: none;
+  padding: .85rem 1rem;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background .15s;
+}
+.acc-trigger:hover { background: var(--bg); }
+.acc-trigger.open { background: var(--accent-light); color: var(--accent); }
+.acc-trigger .ch { font-size: 11px; transition: transform .2s; }
+.acc-trigger.open .ch { transform: rotate(180deg); }
+.acc-body { display: none; padding: 1rem; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.65; background: #fdfcfa; }
+.acc-body.open { display: block; }
+
+/* ── BADGE ── */
+.badge { display: inline-block; border-radius: 4px; padding: .15rem .5rem; font-size: 11px; font-weight: 600; }
+.b-blue { background: var(--accent-light); color: var(--accent); }
+.b-amber { background: var(--gold-light); color: var(--gold); }
+.b-green { background: var(--green-light); color: var(--green); }
+
+/* ── CITATION ── */
+.cite {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 13.5px;
+  padding: .5rem 0 .5rem 1rem;
+  border-left: 2px solid var(--border);
+  display: block;
+  margin: .6rem 0;
+}
+
+/* ── KEY BOX ── */
+.keybox {
+  background: var(--text);
+  color: #f0f0f0;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: .75rem 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.keybox strong { color: #f5c842; }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: .6rem 1.25rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity .15s;
+}
+.btn:hover { opacity: .85; }
+.btn-outline { background: none; border: 1.5px solid var(--border); color: var(--muted); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
+.btn-amber { background: var(--accent2); }
+
+/* ── QUIZ ── */
+.quiz-prog { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.5rem; }
+.quiz-track { flex:1; height:4px; background:var(--border); border-radius:999px; overflow:hidden; }
+.quiz-fill { height:100%; background:var(--accent); border-radius:999px; transition:width .3s; }
+.quiz-meta { font-size: 12px; color: var(--muted); white-space: nowrap; font-weight: 600; }
+.quiz-pts { font-size: 12px; color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+.qcard { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+.qcard-unit { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+.qcard-q { font-family: 'Lora', serif; font-size: 1.05rem; line-height: 1.5; margin-bottom: 1.2rem; }
+.opts { display: flex; flex-direction: column; gap: .5rem; }
+.opt {
+  display: flex; gap: .75rem; align-items: flex-start;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: .7rem .9rem;
+  cursor: pointer;
+  font-size: 14px;
+  transition: border-color .12s, background .12s;
+}
+.opt:hover:not(.locked) { border-color: var(--accent); background: var(--accent-light); }
+.opt.sel { border-color: var(--accent); background: var(--accent-light); }
+.opt.ok { border-color: var(--green); background: var(--green-light); }
+.opt.no { border-color: var(--red); background: var(--red-light); }
+.opt.locked { cursor: default; }
+.opt-ltr { font-size: 11px; font-weight: 700; color: var(--muted); min-width: 18px; margin-top: 2px; flex-shrink:0; }
+.opt.ok .opt-ltr { color: var(--green); }
+.opt.no .opt-ltr { color: var(--red); }
+
+.expl { background: var(--green-light); border: 1px solid #8cbfaa; border-radius: var(--radius); padding: .9rem 1rem; margin-top: .75rem; font-size: 13.5px; display: none; line-height: 1.65; }
+.expl.show { display: block; }
+
+.qnav { display: flex; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; align-items: center; }
+.q-item { display: none; }
+.q-item.cur { display: block; }
+
+.result-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem; text-align: center; }
+.result-card h2 { font-family: 'Lora', serif; font-size: 1.6rem; margin-bottom: .5rem; }
+.result-score { font-size: 3.5rem; font-weight: 700; color: var(--accent); line-height: 1; margin: 1rem 0; }
+.result-msg { color: var(--muted); margin-bottom: 1.5rem; }
+
+/* overview table */
+.ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; margin-top: .75rem; }
+.ov-cell { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: .85rem 1rem; font-size: 13.5px; }
+.ov-cell strong { display: block; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: .2rem; }
+
+/* separator */
+.sep { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <button class="active" data-s="home" onclick="go('home',this)">Inicio</button>
+  <button data-s="u1" onclick="go('u1',this)">U1 · Definición</button>
+  <button data-s="u2" onclick="go('u2',this)">U2 · Fin Último</button>
+  <button data-s="u3" onclick="go('u3',this)">U3 · Ley Natural</button>
+  <button data-s="u4" onclick="go('u4',this)">U4 · Hábitos</button>
+  <button data-s="u5" onclick="go('u5',this)">U5 · Prudencia</button>
+  <button data-s="u6" onclick="go('u6',this)">U6 · Justicia</button>
+  <button data-s="u7" onclick="go('u7',this)">U7 · Fortaleza</button>
+  <button data-s="u8" onclick="go('u8',this)">U8 · Templanza</button>
+  <button data-s="quiz" onclick="go('quiz',this)">🎯 Parcial Modelo</button>
+</nav>
+
+<!-- HERO -->
+<div id="hero-block" class="hero">
+  <div class="hero-label">Universidad Austral · Facultad de Ingeniería · Prof. Bitocchi &amp; Ragone</div>
+  <h1>Ética General<br><span style="font-style:italic;font-weight:400;font-size:.85em">Guía de Estudio Completa</span></h1>
+  <p>Resumen de todas las unidades a partir de clases, lecturas y presentaciones. Incluye parcial modelo con 25 preguntas y corrección automática.</p>
+  <div class="hero-pills">
+    <span class="pill">9 Unidades</span>
+    <span class="pill">Virtudes Cardinales</span>
+    <span class="pill">Ley Natural</span>
+    <span class="pill">25 Preguntas</span>
+    <span class="pill">Corrección automática</span>
+  </div>
+  <div style="margin-top:1.5rem;display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;">
+    <button class="btn" onclick="go('quiz',document.querySelector('[data-s=quiz]'))">Ir al Parcial Modelo →</button>
+    <button class="btn btn-outline" onclick="go('u1',document.querySelector('[data-s=u1]'))">Estudiar desde U1</button>
+  </div>
+</div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<section id="s-home" class="section visible">
+
+  <div class="unit-header" style="margin-top:1.5rem;">
+    <div class="unit-label">Mapa del Curso</div>
+    <h2>Panorama General</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📌 El problema central de la ética</div>
+    <p style="font-size:14px;"><strong>¿Cómo deben ser los actos deliberados?</strong> Se puede responder desde tres ángulos:</p>
+    <div class="g2" style="margin-top:.85rem;">
+      <div class="def"><strong>1 · Fin último</strong>El bien supremo al que tiende el hombre → Felicidad / Dios</div>
+      <div class="def def-amber"><strong>2 · Norma moral</strong>Ley natural basada en inclinaciones naturales del hombre</div>
+    </div>
+    <div class="def def-green"><strong>3 · Virtudes (valores morales)</strong>Hábitos operativamente buenos que perfeccionan las potencias humanas → las 4 virtudes cardinales</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Tabla resumen: Virtudes Cardinales</div>
+    <table class="tbl">
+      <thead><tr><th>Virtud</th><th>Inhesión (sujeto)</th><th>Objeto</th><th>Función</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prudencia</strong></td><td>Inteligencia práctica</td><td>Realidad concreta, aquí y ahora</td><td>Evalúa los medios para llegar al fin último (madre de las virtudes)</td></tr>
+        <tr><td><strong>Justicia</strong></td><td>Voluntad</td><td>El bien del otro / lo debido</td><td>Evitar quedarse con lo ajeno</td></tr>
+        <tr><td><strong>Fortaleza</strong></td><td>Apetito irascible</td><td>Bienes arduos</td><td>No apartarse por el miedo</td></tr>
+        <tr><td><strong>Templanza</strong></td><td>Apetito concupiscible</td><td>Bienes deleitables (gusto/tacto)</td><td>No alejarse por la concupiscencia</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗂️ Índice de conceptos clave</div>
+    <div class="ov-grid">
+      <div class="ov-cell"><strong>Ética</strong>Disciplina práctica que estudia los actos humanos en cuanto buenos o malos por medio de la razón</div>
+      <div class="ov-cell"><strong>Acto humano</strong>Acto con deliberación y libertad (≠ acto del hombre: automático)</div>
+      <div class="ov-cell"><strong>Sindéresis</strong>Primer principio moral evidente: "el bien debe hacerse y el mal evitarse"</div>
+      <div class="ov-cell"><strong>Fin último formal</strong>La felicidad en general → todos la buscan por naturaleza</div>
+      <div class="ov-cell"><strong>Fin último material</strong>En qué está concretamente la felicidad → aquí los hombres difieren</div>
+      <div class="ov-cell"><strong>Ley natural</strong>Orden de la razón para el bien común basado en inclinaciones naturales</div>
+      <div class="ov-cell"><strong>Hábito</strong>Del latín habere: disposición estable incorporada en la naturaleza</div>
+      <div class="ov-cell"><strong>Virtud</strong>Hábito operativamente bueno</div>
+      <div class="ov-cell"><strong>Fuentes de la moralidad</strong>Objeto moral + circunstancias + fin: los tres deben ser buenos</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════ U1 DEFINICIÓN ═══════════ -->
+<section id="s-u1" class="section">
+  <div class="unit-header" style="margin-top:1.5rem;">
+    <div class="unit-label">Clases 1–2</div>
+    <h2>Definición de Ética &amp; Visión del Hombre</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📖 Etimología</div>
+    <div class="def"><strong>ETHOS — η (eta)</strong>Modo de ser, carácter interior. La dimensión "desconocida" que busca la ética.</div>
+    <div class="def"><strong>ETHOS — ε (épsilon)</strong>Modo de obrar, costumbre. La ética la estudia para llegar al modo de ser.</div>
+    <div class="def def-amber"><strong>MOS (latín)</strong>Costumbre → da origen a "moral". Griego → ética; latín → moral.</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:.6rem;">La ética estudia los hábitos del hombre, sus costumbres, y busca el porqué en el modo de ser humano (esencia). Camino inverso: acto → ser.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚖️ Ética: doble dimensión</div>
+    <div class="g2">
+      <div>
+        <p><span class="badge b-blue">Especulativa / Teórica</span></p>
+        <ul class="cl" style="margin-top:.5rem;">
+          <li>Conoce la realidad del hombre a partir de sus actos</li>
+          <li>Estudia potencias humanas (voluntad y razón)</li>
+          <li>Indaga el bien/mal moral, las virtudes y la felicidad</li>
+        </ul>
+      </div>
+      <div>
+        <p><span class="badge b-green">Práctica</span></p>
+        <ul class="cl" style="margin-top:.5rem;">
+          <li>Formula normas para dirigir el obrar libre</li>
+          <li>Orienta hacia la plenitud de la persona</li>
+          <li>Su correcto obrar lleva a una perfección propia (actos inmanentes, ≠ técnica)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 Objeto material y formal</div>
+    <div class="def"><strong>Objeto material</strong>Los actos humanos (realizados con deliberación y libertad)</div>
+    <div class="def"><strong>Objeto formal terminativo</strong>Determinar la bondad o maldad moral de los actos humanos, su relación con la norma en cuanto ordenados hacia el fin último del hombre</div>
+    <div class="def def-amber"><strong>Objeto formal motivo</strong>La razón (si además se usa la fe → Teología Moral, no Ética filosófica)</div>
+    <hr class="sep">
+    <div class="highlight">
+      <strong>Diferencia clave — acto humano vs. acto del hombre:</strong><br>
+      <span style="font-size:13.5px;">Acto <em>del</em> hombre: automático, sin presencia personal (bostezar, estornudar).<br>
+      Acto <em>humano</em>: con deliberación y libertad, pasa por el centro personal del sujeto (hacer un regalo, tomar una decisión).<br>
+      <strong>Solo los actos humanos son objeto de la ética.</strong></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👁️ Visión complexiva del hombre (3 perspectivas)</div>
+    <p style="font-size:13.5px;margin-bottom:.75rem;"><em>Complexiva</em>: ve al hombre desde ángulos distintos que no se contradicen, sumando una imagen integral.</p>
+
+    <div class="acc">
+      <button class="acc-trigger" onclick="acc(this)">Perspectiva Fenomenológica (Mandrioni) <span class="ch">▼</span></button>
+      <div class="acc-body">
+        <p>El hombre es una <strong>unidad bio-psico-socio-espiritual</strong> dispuesta en jerarquía piramidal (de base a cúspide):</p>
+        <ul class="cl" style="margin-top:.5rem;">
+          <li><strong>Biológicos</strong>: carne y cuerpo — condicionan pero no determinan ni anulan la libertad</li>
+          <li><strong>Psicológicos</strong>: personalidad, talento, carácter (orden sensible) — inciden pero no anulan la libertad</li>
+          <li><strong>Sociales</strong>: lenguaje, cultura, castigos, estímulos; se origina en la familia — inciden pero no anulan la libertad</li>
+          <li><strong>Espirituales (cúspide)</strong>: voluntad (elige el bien) y razón (entiende la verdad). Mediante estas potencias el hombre es dueño de sí.</li>
+        </ul>
+        <p style="margin-top:.75rem;font-size:13px;color:var(--muted);">Características de la unión del yo: <strong>Unidad</strong> (todo acto remite a un centro único), <strong>Identidad</strong> (mismo yo a lo largo del tiempo), <strong>Autonomía</strong> (el yo es origen de sus actos), <strong>Inmaterialidad</strong> (el núcleo esencial es ajeno al espacio-tiempo).</p>
+        <p style="margin-top:.5rem;font-size:13px;color:var(--muted);">Frankl: el hombre es punto de interacción de lo físico, psíquico y espiritual; este último sintetiza al yo responsable de los actos humanos.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-trigger" onclick="acc(this)">Perspectiva Antropológico-Filosófica <span class="ch">▼</span></button>
+      <div class="acc-body">
+        <p>El hombre es una <strong>unidad sustancial</strong> de cuerpo (material) y alma espiritual (inmaterial), con dos polaridades:</p>
+        <ul class="cl" style="margin-top:.5rem;">
+          <li><strong>Espiritual-sensible</strong>: principio inteligente y libre + principio biológico orgánico</li>
+          <li><strong>Cognoscitiva-apetitiva</strong>: capaz de conocer la verdad y de querer el bien</li>
+        </ul>
+        <p style="margin-top:.5rem;font-size:13px;color:var(--muted);">Define un yo corpóreo-espiritual responsable de sus actos. El alma tiene facultades vegetativas, sensitivas y espirituales.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-trigger" onclick="acc(this)">Perspectiva Metafísica <span class="ch">▼</span></button>
+      <div class="acc-body">
+        <p>El hombre es <strong>persona</strong>: sustancia individual de naturaleza racional.</p>
+        <ul class="cl" style="margin-top:.5rem;">
+          <li><strong>Sustancia</strong> → se es en sí y no en otro; inalienabilidad</li>
+          <li><strong>Individual</strong> → indivisible; única e irrepetible</li>
+          <li><strong>Naturaleza</strong> → esencia con capacidades como principio de operaciones</li>
+          <li><strong>Racional</strong> → operaciones espirituales: voluntad y entendimiento</li>
+        </ul>
+        <p style="margin-top:.75rem;font-size:13px;"><strong>Conclusión de las tres perspectivas:</strong> el hombre tiene entendimiento (busca la verdad por intelección y raciocinio) y voluntad (busca y ama el bien que le presenta el entendimiento). Es un sujeto/yo responsable de sus actos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔑 Definición real de Ética</div>
+    <div class="keybox">
+      <strong>Definición real:</strong> Disciplina práctica que estudia los <strong>actos humanos</strong> en cuanto a buenos o malos, <strong>por medio de la razón</strong>.
+    </div>
+    <div class="keybox" style="background:#f5f5f5;color:var(--text);margin-top:.5rem;">
+      <strong>Definición etimológica:</strong> Hábito, carácter o modo de ser derivado de la costumbre que se va forjando el hombre a lo largo de su existencia.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ U2 FIN ÚLTIMO ═══════════ -->
+<section id="s-u2" class="section">
+  <div class="unit-header" style="margin-top:1.5rem;">
+    <div class="unit-label">Clase 3</div>
+    <h2>Actos Deliberados &amp; Fin Último</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔄 Los 12 momentos del acto voluntario (tabla completa)</div>
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Momento cognitivo (entendimiento)</th><th>#</th><th>Momento apetitivo (voluntad)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Contemplación del bien (aprehensión simple)</td><td>2</td><td>Complacencia (simple volición)</td></tr>
+        <tr><td>3</td><td>Examen del objeto como fin</td><td>4</td><td>Intención del fin</td></tr>
+        <tr><td>5</td><td>Deliberación acerca de los medios</td><td>6</td><td>Consentimiento</td></tr>
+        <tr><td>7</td><td>Juicio</td><td>8</td><td>Decisión libre / Elección</td></tr>
+        <tr><td>9</td><td>Mandato / Imperium / Ordenación</td><td>10</td><td>Usus activus (acto de la voluntad)</td></tr>
+        <tr><td>11</td><td>Ejecución</td><td>12</td><td>Fruición (gozo)</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight" style="margin-top:.75rem;">
+      <strong>Los 3 grandes momentos (versión abreviada del curso):</strong><br>
+      1. Fin → <strong>Intención</strong> &nbsp;|&nbsp; 2. Medios → <strong>Deliberación y Elección</strong> &nbsp;|&nbsp; 3. Ejecución → <strong>Imperio/Resolución</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧭 Experiencia moral y Sindéresis</div>
+    <p style="font-size:14px;margin-bottom:.75rem;">Todos tenemos experiencia moral, evidenciada en dos vivencias:</p>
+    <ul class="cl">
+      <li>Juzgamos los hechos cotidianos como buenos o malos, más allá de influencias externas recibidas</li>
+      <li>Experimentamos sentimientos morales: responsabilidad, obligación, culpa, arrepentimiento → conciencia ética</li>
+    </ul>
+    <div class="def" style="margin-top:.75rem;"><strong>Sindéresis</strong>Primer principio moral, evidente (no necesita demostración): <em>"El bien debe hacerse y el mal evitarse."</em></div>
+    <div class="def"><strong>Principio operativo</strong>"Todo el que obra lo hace con un fin." — Evidente; no requiere demostración.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💎 Los tres tipos de bien</div>
+    <table class="tbl">
+      <thead><tr><th>Tipo</th><th>Qué lo hace atractivo</th><th>Ejemplos</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bien honesto</strong></td><td>Atrae por su propia valía/dignidad; vale por sí mismo</td><td>Saber, virtud, dignidad humana</td></tr>
+        <tr><td><strong>Bien deleitable</strong></td><td>Atrae por el placer que da al tenerlo</td><td>Comida apetitosa, descanso</td></tr>
+        <tr><td><strong>Bien útil</strong></td><td>Atrae y sirve solo como medio para los dos anteriores</td><td>Dinero, una operación dolorosa pero sanadora</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:var(--muted);margin-top:.5rem;">Si se obra por bien honesto o deleitable, ese es el fin. El bien útil es bueno solo en cuanto sirve a un bien honesto o deleitable.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏆 Fin último: formal vs. material</div>
+    <div class="g2">
+      <div class="highlight"><strong>Fin último formal →</strong> La felicidad en general. Todo hombre la busca por naturaleza (no hay libertad aquí).</div>
+      <div class="highlight amber"><strong>Fin último material →</strong> En qué está concretamente la felicidad. Aquí los hombres difieren (hay libertad).</div>
+    </div>
+    <hr class="sep">
+    <p style="font-size:14px;margin-bottom:.6rem;"><strong>Clasificación de bienes en vista al fin último (cosmovisión teísta):</strong></p>
+    <table class="tbl">
+      <thead><tr><th>Tipo</th><th>División</th><th>Ejemplos</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4"><strong>Bienes finitos / creados</strong></td><td>Externos corpóreos</td><td>Alimentos, vestidos, casas</td></tr>
+        <tr><td>Externos incorpóreos</td><td>Honor, fama (dependen de otra persona)</td></tr>
+        <tr><td>Internos del cuerpo</td><td>Cuerpo, salud, placer sensible</td></tr>
+        <tr><td>Internos del alma</td><td>Alma misma, potencias, hábitos buenos</td></tr>
+        <tr><td><strong>Bien Infinito / Dios</strong></td><td colspan="2">El verdadero fin último objetivo (material) del hombre. La voluntad está abierta al todo del bien y la inteligencia al todo del ente: solo hallan plenitud en Dios.</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight green" style="margin-top:.75rem;">
+      <strong>Regla:</strong> Un acto es moralmente bueno cuando tiende hacia Dios (fin último). Los actos hacia bienes finitos son morales solo si se los toma como medios (fines intermedios), no como fin último. Los actos inmorales son los que toman un bien finito como fin último incapaz de saciar la capacidad objetivamente infinita de inteligencia y voluntad.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ U3 LEY NATURAL ═══════════ -->
+<section id="s-u3" class="section">
+  <div class="unit-header" style="margin-top:1.5rem;">
+    <div class="unit-label">Clases 4 · Fuentes de la Moralidad &amp; Ley Natural</div>
+    <h2>Normas Morales, Fuentes &amp; Ley Natural</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📐 Etimología: norma y regla</div>
+    <div class="def"><strong>NORMA (latín)</strong>Escuadra — instrumento con ángulo recto. "Caminar en falsa escuadra" = salirse de lo recto.</div>
+    <div class="def"><strong>REGULA → REGERE (latín)</strong>Ir en línea recta. "Regular" = ir recto = <em>elogio</em>, no mediocridad.</div>
+    <div class="highlight" style="margin-top:.75rem;">
+      Una norma es <strong>norma moral</strong> si conduce al fin último. El punto cero de toda regla moral es la sindéresis: <em>"el bien debe hacerse y el mal evitarse."</em>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚙️ Las tres fuentes de la moralidad (Casaubón / Ragone)</div>
+    <div class="highlight red" style="margin-bottom:.75rem;">
+      <strong>Regla de oro:</strong> Un acto para ser moralmente bueno exige que lo sean el objeto, las circunstancias <em>y</em> el fin. Basta que uno no sea el debido para que el acto sea malo.
+    </div>
+    <table class="tbl">
+      <thead><tr><th>Fuente</th><th>Tipo</th><th>Definición</th><th>Ejemplo de error</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Objeto moral</strong></td>
+          <td><span class="badge b-blue">Moralidad primera</span></td>
+          <td>El objeto del acto considerado en su relación a la ley o regla moral. Especifica el acto.</td>
+          <td>Matar a un inocente: el objeto (homicidio) es contrario a la ley que manda no matar al inocente.</td>
+        </tr>
+        <tr>
+          <td><strong>Circunstancias</strong></td>
+          <td><span class="badge b-amber">Moralidad secundaria</span></td>
+          <td>Quién, cómo, dónde, cuándo, cuánto. Hacen a la bondad o maldad del acto.</td>
+          <td>Ayudar a un necesitado dejando en la indigencia a la propia familia. / Dar muerte a un inocente sin imprudencia al defender la propia vida: si una bala desviada hiere a un transeúnte involuntariamente, el acto no es moralmente malo.</td>
+        </tr>
+        <tr>
+          <td><strong>Fin (intención)</strong></td>
+          <td><span class="badge b-amber">Moralidad secundaria</span></td>
+          <td>La intención subjetiva del agente, querida como tal.</td>
+          <td>Ayudar a un necesitado (objeto bueno), en debidas circunstancias, pero para lograr la admiración del prójimo satisfaciendo la vanidad → acto malo.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🌿 Ley natural</div>
+    <div class="def"><strong>Definición de Ley</strong>Ordenación de la razón para el bien común, promulgada por quien tiene a su cargo el cuidado de la comunidad.</div>
+    <div class="def def-green"><strong>Ley Natural</strong>Orden establecido por la razón, a partir de la naturaleza humana, para regular los actos libres hacia el fin último: Dios (mediatamente) y la sociedad (inmediatamente).</div>
+    <hr class="sep">
+    <p style="font-size:14px;font-weight:600;margin-bottom:.5rem;">Las 3 inclinaciones naturales del hombre:</p>
+    <ul class="cl">
+      <li><strong>Conservación de la existencia</strong> — común a todos los entes → pertenece a la ley natural todo lo que permite la conservación del hombre</li>
+      <li><strong>Unión varón-mujer y educación de los hijos</strong> — común a los animales → pertenece a la ley natural todo lo que se refiere a ello</li>
+      <li><strong>Tendencia según la razón</strong> — propia del hombre → evitar la ignorancia, no hacer mal a los demás con quienes vive, vivir en sociedad</li>
+    </ul>
+    <div class="highlight" style="margin-top:.75rem;">
+      <strong>Ejemplo de silogismo moral (Casaubón):</strong><br>
+      <em>Todo bien debe hacerse</em> + <em>Toda educación a los hijos es un bien</em> → <em>Toda educación a los hijos debe hacerse.</em> Si la premisa inferior se funda en inclinaciones naturales, la conclusión pertenece a la ley natural.
+    </div>
+    <hr class="sep">
+    <p style="font-size:14px;font-weight:600;margin-bottom:.5rem;">Jerarquía de leyes:</p>
+    <table class="tbl">
+      <thead><tr><th>Ley</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ley eterna</strong></td><td>Plan de Dios — fundamento último de la ley natural (cosmovisión teísta). "La razón de la divina sabiduría en cuanto directiva de todas las acciones" (S.T. I-II 93,1). La ley natural es cierta participación de nuestra inteligencia en la ley eterna.</td></tr>
+        <tr><td><strong>Ley natural</strong></td><td>Basada en inclinaciones naturales puestas por Dios en el hombre. Se promulga al ser conocida por la razón.</td></tr>
+        <tr><td><strong>Ley positiva</strong></td><td>Creada por el hombre. Si se deduce de la ley natural, participa de ella. Si es indiferente para la ley natural, es solo determinación humana.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔬 La realidad como fundamento del bien (Pieper)</div>
+    <div class="keybox">"Todo deber ser se funda en el ser. La realidad es el fundamento de lo ético. El bien es lo conforme con la realidad. Quien quiera conocer y hacer el bien debe dirigir su mirada al mundo objetivo del ser."</div>
+    <hr class="sep">
+    <p style="font-size:14px;font-weight:600;margin-bottom:.5rem;">Dos sentidos de "realidad":</p>
+    <div class="g2">
+      <div class="def"><strong>REALIS (res = cosa)</strong>Lo que tiene ser independiente del pensar; lo que "está enfrente" (ob-iectum). Ser bueno = estar de acuerdo con el ser objetivo, adecuarse a lo que corresponde "a la cosa".</div>
+      <div class="def def-amber"><strong>ACTUALIS (actus = acto)</strong>El ente en acto vs. el ente en potencia. Ser bueno = tender a la realización; afirmar todo ser creado; dirigirse a Dios (Ens Actualissimum).</div>
+    </div>
+    <p style="font-size:13.5px;margin-top:.6rem;">La teoría realista del conocimiento implica: (1) nuestro conocimiento alcanza la verdad de las cosas reales; (2) nuestro querer y obrar están determinados por el conocimiento — la voluntad está dirigida por él. "Bueno es quien obra la verdad." El bien presupone la verdad.</p>
+    <p style="font-size:13.5px;margin-top:.4rem;">El mal es, en última instancia, una contradicción al ser, algo que repugna a lo real. El hombre que quiere el bien mira no a su propio acto ni a sus sentimientos o ideales arbitrarios, sino a la verdad de las cosas reales.</p>
+  </div>
+</section>
+
+<!-- ═══════════ U4 HÁBITOS ═══════════ -->
+<section id="s-u4" class="section">
+  <div class="unit-header" style="margin-top:1.5rem;">
+    <div class="unit-label">Clase 5</div>
+    <h2>Hábitos y Virtudes</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔩 El hábito</div>
+    <div class="def"><strong>HABERE (latín) — Komar</strong>Disposiciones estables del espíritu humano (intelecto y voluntad) que determinan al hombre en relación con su propia naturaleza. "Segundas naturalezas."</div>
+    <p style="margin-top:.6rem;font-size:14px;">Encarnar un hábito es <em>tenerlo en la naturaleza como propio</em>. No basta que sea parte de la rutina o costumbre: debe haberse incorporado.</p>
+    <div class="highlight amber" style="margin-top:.75rem;">
+      <strong>Cadena formativa:</strong> Repetición de actos → huella en el alma → hábito → "modos de ser surgen de operaciones semejantes" (Aristóteles, <em>Ética a Nicómaco</em> 1103b 20).<br>
+      <span style="font-size:13px;">La repetición puede ser cuantitativa o cualitativa. A veces basta un solo acto intenso para engendrar un hábito.</span>
+    </div>
+    <div class="highlight" style="margin-top:.5rem;">
+      "No hay hábitos neutrales, sólo los hay buenos o malos" (Komar, 1956).
+    </div>
+    <p style="margin-top:.6rem;font-size:14px;">Los hábitos perfeccionan las potencias operativas y las ayudan a llegar a sus objetos (voluntad → bien; inteligencia → verdad). Son "segundas naturalezas" que participan de la capacidad del espíritu de elevar su nivel de ser por propia iniciativa.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Virtudes vs. Vicios</div>
+    <div class="g2">
+      <div class="def def-green"><strong>Virtud</strong>Hábito operativamente bueno. Acerca las potencias a sus objetos. Entrenamientos que ayudan a la voluntad a ir hacia su plenitud (fin último).</div>
+      <div class="def" style="background:var(--red-light);border-color:var(--red);"><strong style="color:var(--red);">Vicio</strong>Hábito operativamente malo. Aleja las potencias de su objeto.</div>
+    </div>
+    <p style="margin-top:.75rem;font-size:14px;font-weight:600;">¿Cómo se forman las virtudes?</p>
+    <ul class="cl">
+      <li>Ejercicio prolongado</li>
+      <li>Luchando contra los vicios opuestos</li>
+      <li>Con la ayuda de un ambiente propicio</li>
+      <li>Estímulo de ejemplos vivientes</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧩 Virtudes intelectuales</div>
+    <table class="tbl">
+      <thead><tr><th>Virtud</th><th>Tipo</th><th>Perfecciona</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Inteligencia / Intellectus</strong></td><td>Especulativa</td><td>Captación de principios evidentes</td></tr>
+        <tr><td><strong>Ciencia</strong></td><td>Especulativa</td><td>Razonar para llegar a conclusiones correctas</td></tr>
+        <tr><td><strong>Sabiduría</strong></td><td>Especulativa</td><td>Explicar la realidad por sus causas últimas</td></tr>
+        <tr><td><strong>Arte / Técnica</strong></td><td>Práctica</td><td>Saber hacer cosas conforme a normas específicas</td></tr>
+        <tr><td><strong>Prudencia</strong></td><td>Práctica + Moral</td><td>Medir rectamente la realidad concreta para decidir y obrar bien</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚪 Virtudes cardinales</div>
+    <p style="font-size:14px;margin-bottom:.6rem;"><em>Cardinal</em> = del latín <em>cardo</em> (gozne/bisagra sobre la que gira una puerta). Todas las demás virtudes "giran" sobre estas cuatro: toda virtud se reduce a alguna de ellas.</p>
+    <div class="highlight">
+      <strong>Las 4 cardinales y su función en relación al fin último:</strong><br>
+      • <strong>Prudencia</strong>: sopesa y evalúa los medios para que el hombre <em>llegue</em> al fin último.<br>
+      • <strong>Justicia</strong>: para que no <em>se aparte</em> quedándose con lo del otro.<br>
+      • <strong>Fortaleza</strong>: para que no <em>se aparte</em> por el miedo.<br>
+      • <strong>Templanza</strong>: para que no <em>se aleje</em> por la concupiscencia.
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:.5rem;">Las virtudes tienen un <em>justo medio</em> —no geométrico sino de eminencia— particular para cada una. Coincidencia en múltiples culturas en estas cuatro: evidencia de la necesidad universal de conducir la voluntad hacia el bien.</p>
+  </div>
+</section>
+
+<!-- ═══════════ U5 PRUDENCIA ═══════════ -->
+<section id="s-u5" class="section">
+  <div class="unit-header" style="margin-top:1.5rem;">
+    <div class="unit-label">Clase 6</div>
+    <h2>La Prudencia</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👁️ Etimología y definición</div>
+    <div class="def"><strong>PRO-VIDENTIA (latín)</strong><em>Pro</em> (hacia adelante) + <em>videre</em> (ver) = ver por adelantado las posibles consecuencias de los actos. El que las ve y decide en consecuencia es prudente; el que no las evalúa es imprudente.</div>
+    <div class="def def-green"><strong>Definición</strong>Recta razón en el obrar. Perfecciona la inteligencia práctica para medir rectamente la realidad concreta (aquí y ahora) y tomar decisiones correctas.</div>
+    <div class="cite">"Si tu ojo es sencillo, tu cuerpo entero se inundará de luz." — Mt. 6,22</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔀 ¿Virtud intelectual o moral?</div>
+    <div class="g2">
+      <div class="highlight"><strong>Intelectual</strong> en cuanto a su origen → inhiere en la inteligencia práctica</div>
+      <div class="highlight amber"><strong>Moral</strong> en cuanto a su objeto → dirige, corrige y endereza a las virtudes morales hacia el fin</div>
+    </div>
+    <p style="margin-top:.6rem;font-size:14px;">No son dos virtudes sino la misma bajo dos aspectos. Lo que es verdadero para la inteligencia es bueno para la voluntad; la prudencia busca la verdad <em>bajo razón de bien</em> al ordenar al resto de las virtudes.</p>
+    <div class="keybox" style="margin-top:.75rem;">
+      <strong>Cadena metafísica:</strong> ser → verdad → bien | en el actuar moral: <strong>conocer la verdad → juzgar con prudencia → actuar bien</strong>.<br>
+      La prudencia es <strong>la madre de todas las virtudes</strong>: causa formal y ejemplar. Sin su juicio sobre la realidad las demás virtudes no pueden ser realmente virtuosas. Como el arte modela sobre una idea, la acción moral modela sobre el juicio prudencial.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔍 Las dos conciencias que conecta la prudencia</div>
+    <div class="g2">
+      <div class="def"><strong>Sindéresis</strong>Consciencia de los principios universales del bien ("hacer el bien y evitar el mal")</div>
+      <div class="def def-amber"><strong>Conciencia de la situación</strong>Juicio correcto sobre lo que se debe hacer aquí y ahora, en la situación concreta que se tiene enfrente</div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:.4rem;">La prudencia práctica conecta ambas conciencias. Descubre cómo están las cosas y nos indica lo que conviene hacer de acuerdo con la situación real.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Los 3 requisitos cognoscitivos de la prudencia perfecta</div>
+    <div class="acc">
+      <button class="acc-trigger" onclick="acc(this)">Memoria <span class="ch">▼</span></button>
+      <div class="acc-body">No solo recordar, sino guardar <strong>firmemente la verdad del pasado</strong>. El falseamiento de la memoria (omitir, modificar, distorsionar) es una de las formas más graves de imprudencia.</div>
+    </div>
+    <div class="acc">
+      <button class="acc-trigger" onclick="acc(this)">Docilidad <span class="ch">▼</span></button>
+      <div class="acc-body">Disposición a <strong>aprender de otros y de la experiencia</strong>. Humildad intelectual y apertura al consejo. Se opone a la autarquía del saber típica de la soberbia.</div>
+    </div>
+    <div class="acc">
+      <button class="acc-trigger" onclick="acc(this)">Solertia <span class="ch">▼</span></button>
+      <div class="acc-body"><strong>Agilidad mental y moral ante lo inesperado</strong>. Esencial para actuar bien en situaciones cambiantes. No es improvisación sino rapidez fundada en experiencia y claridad interior.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚙️ Estructura operativa (secuencia del acto prudencial)</div>
+    <table class="tbl">
+      <thead><tr><th>Paso</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Deliberación</strong></td><td>Evaluación cognoscitiva (no impulsiva) de los medios y la situación</td></tr>
+        <tr><td><strong>Juicio</strong></td><td>Comparación entre opciones y afirmación de lo objetivamente adecuado</td></tr>
+        <tr><td><strong>Imperio</strong></td><td>Acto final: se elige y ordena ejecutar. Implica asumir un riesgo (incertidumbre sobre el futuro)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚠️ Formas de imprudencia</div>
+    <div class="g2">
+      <div class="def" style="background:var(--red-light);border-color:var(--red);"><strong style="color:var(--red);">Por defecto</strong>No tomarse el tiempo para deliberar. Suele relacionarse con la lujuria (debilita la capacidad de juicio moral).</div>
+      <div class="def" style="background:var(--red-light);border-color:var(--red);"><strong style="color:var(--red);">Por exceso / falsedad</strong>Usar medios injustos para fines buenos (falsa prudencia) o elegir considerando solo el bien personal. Relacionada con la avaricia.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ U6 JUSTICIA ═══════════ -->
+<section id="s-u6" class="section">
+  <div class="unit-header" style="margin-top:1.5rem;">
+    <div class="unit-label">Clase 7</div>
+    <h2>La Justicia</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚖️ Definición y elementos</div>
+    <div class="def"><strong>Definición (Tomás de Aquino, II-II, 58,1)</strong>Modo de conducta (hábito) según el cual un hombre, movido por una voluntad constante e inalterable, da a cada cual su derecho. <em>Suum cuique.</em></div>
+    <p style="margin-top:.6rem;font-size:14px;">Su sujeto: <strong>voluntad</strong>. Su objeto: el <strong>bien del otro</strong> / lo debido.</p>
+    <div class="def def-amber"><strong>Derecho</strong>Lo debido: aquello que un individuo tiene derecho a reclamar de otro como algo que se le adeuda y que no corresponde a nadie más que a él (Pieper).</div>
+    <p style="font-size:13.5px;margin-top:.5rem;"><strong>Fundamentos del derecho:</strong> (a) la naturaleza humana misma (una madre y su hijo); (b) pactos, promesas, contratos o leyes establecidas (comprar una casa). Antes del derecho actúa la virtud de la prudencia, que endereza a plasmar en conducta la verdad de lo real.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🤝 Lo específico de la justicia: el compromiso con el otro</div>
+    <p style="font-size:14px;">La justicia es la única virtud cardinal que ordena al hombre <em>en referencia a otro</em>. Templanza y fortaleza buscan la perfección del hombre en referencia a sí mismo. La justicia supone la valentía espiritual.</p>
+    <div class="highlight green" style="margin-top:.75rem;">
+      "Ser justo significa reconocer al otro en cuanto otro, o estar dispuesto a respetar cuando no se puede amar." — Pieper
+    </div>
+    <ul class="cl" style="margin-top:.6rem;">
+      <li>La acción justa es <strong>externa</strong> — no importa esencialmente la disposición interior del que la ejerce (se puede hacer justicia sin ser justo, y lo ideal es que el acto exterior siga a la intención interior)</li>
+      <li>El "otro" puede ser también el <strong>todo social</strong> (comunidad, Estado): hay obligación a lo debido en orden al bien común</li>
+      <li>La injusticia perjudica más al que la infringe que al que la padece: el injusto se desfigura y daña a sí mismo</li>
+      <li>Toda la vida moral del hombre está subordinada al bien común; el bienestar común necesita virtud de los individuos</li>
+    </ul>
+    <div class="cite">"Por la justicia es por lo que llamamos bueno a un hombre." — Cicerón, De officiis I,7</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Los tres tipos de justicia (tabla completa)</div>
+    <table class="tbl">
+      <thead><tr><th>Tipo</th><th>¿Qué relación regula?</th><th>¿Quién la ejerce?</th><th>¿Qué es debido?</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Conmutativa</strong><br>(reparadora)</td>
+          <td>Individuos entre sí. Núcleo de la coexistencia humana.</td>
+          <td>Persona individual como parte contratante o socio de otro individuo igual a él</td>
+          <td>Lo que corresponde al individuo en la relación que mantiene con los demás individuos</td>
+        </tr>
+        <tr>
+          <td><strong>Legal / General</strong></td>
+          <td>Individuos → todo social</td>
+          <td>Persona individual como miembro de la comunidad / "súbdito"</td>
+          <td>Que el individuo cumpla sus obligaciones para con el Estado y el bien común</td>
+        </tr>
+        <tr>
+          <td><strong>Distributiva</strong><br>(asignadora)</td>
+          <td>Todo social → individuos</td>
+          <td>Persona individual como parte del gobierno/funcionario que administra el bien común</td>
+          <td>Lo que corresponde a cada individuo en la relación que mantiene con la totalidad social</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="highlight" style="margin-top:.75rem;">
+      <strong>Nota — Individualismo vs. Colectivismo:</strong><br>
+      El individualismo extremo solo reconoce justicia conmutativa (no concibe un todo social). El colectivismo extremo no reconoce relaciones privadas entre individuos singulares (todos son miembros del todo). Ambos extremos anulan alguno de los tres tipos de justicia.
+    </div>
+    <hr class="sep">
+    <p style="font-size:13.5px;"><strong>Primacía de la justicia:</strong> es la más alta entre las virtudes puramente morales porque es la única que mira al bien del otro y tiene inhesión en la voluntad misma, no solo en una de sus pasiones (como fortaleza en el irascible y templanza en el concupiscible).</p>
+  </div>
+</section>
+
+<!-- ═══════════ U7 FORTALEZA ═══════════ -->
+<section id="s-u7" class="section">
+  <div class="unit-header" style="margin-top:1.5rem;">
+    <div class="unit-label">Clase 8</div>
+    <h2>La Fortaleza</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🛡️ Definición y sujeto</div>
+    <div class="def"><strong>Definición (Pieper)</strong>"La disposición para realizar el bien aún a costa de cualquier sacrificio." Disposición estable para hacer lo correcto frente al miedo.</div>
+    <p style="margin-top:.6rem;font-size:14px;">Su sujeto: <strong>apetito irascible</strong>. Su objeto: los <strong>bienes arduos</strong> (difíciles de alcanzar). Regula la energía para enfrentar y combatir dificultades.</p>
+    <div class="highlight red" style="margin-top:.75rem;">
+      <strong>Principio fundamental:</strong> La fortaleza no es ausencia de miedo. Es <em>no dejar que el miedo impida la realización del bien.</em>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">😨 Miedo, amor y Ordo Timoris (Pieper)</div>
+    <p style="font-size:14px;">El amor y el temor se condicionan mutuamente: cuando nada se ama, nada se teme. Si se trastorna el orden del amor, se pervierte el orden del temor.</p>
+    <ul class="cl" style="margin-top:.5rem;">
+      <li>El sujeto valeroso mantiene los ojos abiertos, es consciente del daño al que se expone — ni ama la muerte ni desprecia la vida</li>
+      <li>El que pierde la voluntad de vivir cesa de sentir miedo: esa indiferencia está "a fabulosa distancia" de la verdadera fortaleza</li>
+      <li>El que se expone a peligros sin conciencia de su magnitud (por optimismo instintivo o confianza ciega) no posee aún la virtud de la fortaleza</li>
+    </ul>
+    <div class="highlight amber" style="margin-top:.75rem;">
+      <strong>Ordo Timoris:</strong> "Lo realmente terrible no es más que la posibilidad que tiene el hombre de separarse voluntariamente, por su propia culpa, de su última razón de ser." — Pieper<br><br>
+      El temor de lo que en definitiva debe ser temido (separarse de Dios, abandonar el bien) es, como negativo del amor de Dios, uno de los fundamentos necesarios de la fortaleza.
+    </div>
+    <div class="highlight green" style="margin-top:.5rem;">
+      <strong>El verdadero valiente:</strong> en situación de grave riesgo, hace frente a lo espantoso sin consentir que se le impida el bien, <em>no por ambición ni por miedo a ser tachado de cobarde</em>, sino por amor al bien y a Dios.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚔️ Los dos actos de la fortaleza</div>
+    <div class="g2">
+      <div class="def def-green"><strong>Resistir (acto principal)</strong>Mantenerse firme cuando la resistencia es la única posibilidad que resta. El "lugar propio" de la fortaleza: aquí muestra su verdadera esencia.</div>
+      <div class="def"><strong>Atacar (acto secundario)</strong>Acometer, vencer o dominar el obstáculo de forma ofensiva. Necesario pero no lo más propio.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🕊️ Perseverancia, paciencia y justo medio</div>
+    <table class="tbl">
+      <thead><tr><th>Concepto</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Perseverancia</strong></td><td>Afrontar el retraso de la satisfacción. La parte de la fortaleza que trabaja la resistencia prolongada.</td></tr>
+        <tr><td><strong>Paciencia</strong></td><td>Hacer lo correcto sin importar la tristeza. La dimensión más amplia de la virtud del coraje — <em>no pasiva, sino activa</em>. Adherir al bien con tal fuerza que ninguna situación desagradable ni tristeza pueda vencernos.</td></tr>
+      </tbody>
+    </table>
+    <div class="cite">"Todo lo que tiene que ver con la lucha atrae por lo espectacular y lo excitante. Pero no es en las situaciones difíciles, pero breves, que se muestra el carácter guerrero: la verdadera prueba lo espera en el batallar prolongado, monótono, del cual el mundo tiene poca noticia, donde no solo se debe resistir a las dificultades externas sino también al propio envilecimiento." — Komar</div>
+    <div class="highlight" style="margin-top:.75rem;">
+      <strong>Conclusión de Komar:</strong> La fortaleza tiene su mayor parte en la paciencia. Y si la fortaleza es virtud de nuestra agresividad/irascibilidad, la paciencia es el gran canal del buen uso de nuestra agresividad.
+    </div>
+    <div class="highlight amber" style="margin-top:.5rem;">
+      <strong>Justo medio:</strong><br>
+      Cobardía ← — — <strong>FORTALEZA</strong> — — → Temeridad<br>
+      <span style="font-size:13px;">La temeridad agresiva (falta de miedo por perversión del amor) es contraria a la virtud. "La fortaleza nos libra de amar a nuestra vida de una manera tal que la perdamos." — Pieper</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ U8 TEMPLANZA ═══════════ -->
+<section id="s-u8" class="section">
+  <div class="unit-header" style="margin-top:1.5rem;">
+    <div class="unit-label">Clase 9</div>
+    <h2>La Templanza (Sofrosyne)</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🌊 Definición y sujeto</div>
+    <div class="def"><strong>Sofrosyne / Templanza</strong>Virtud que perfecciona el apetito concupiscible moderando, ordenando y refrenando la búsqueda de placeres deleitables; genera autodominio.</div>
+    <p style="margin-top:.6rem;font-size:14px;">Su sujeto: <strong>apetito concupiscible</strong>. Objeto: el bien sensible deleitable, especialmente en relación al gusto y al tacto.</p>
+    <div class="cite">"La tranquilidad perfecta consiste en el buen orden de tu mente, que es tu reino." — Marco Aurelio, Meditaciones IV</div>
+    <div class="cite">"En la templanza se busca y se espera, sobre todo, la tranquilidad del alma." — Tomás de Aquino (cit. Ambrosio de Milán)</div>
+    <div class="cite">"Templanza quiere decir realizar el orden en el propio yo." — Pieper</div>
+    <div class="cite">"Los dioses aman a los que son sensatos." — Sófocles, Áyax 132</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🍃 Objeto: las necesidades nutricia y generativa</div>
+    <p style="font-size:14px;margin-bottom:.6rem;">El hombre tiende por naturaleza a conservarse y reproducirse, y para ello debe satisfacer estas necesidades por medio de bienes deleitables que legítimamente generan placer. El problema aparece cuando hay <em>desproporción</em> en el modo de satisfacerlas.</p>
+    <div class="g2">
+      <div class="def"><strong>Necesidad nutricia</strong>Alimentarse. Regulada por: abstinencia (comida) y sobriedad (bebida).</div>
+      <div class="def def-amber"><strong>Necesidad generativa</strong>Reproducción. Regulada por: castidad.</div>
+    </div>
+    <p style="font-size:14px;margin-top:.6rem;">La satisfacción de estas necesidades responde a la naturaleza humana y es legítima en sí misma. Sus extremos (exceso o defecto) generan perturbación y quitan la "quietud del alma". Requiere <strong>ascesis</strong>: ejercitación virtuosa que culmine en sosiego y paz mental.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚖️ La justa medida: equilibrio</div>
+    <p style="font-size:14px;margin-bottom:.6rem;"><em>Equilibrio</em> viene de <em>equi</em> (igual, del latín) + <em>libri</em> (balanza de dos platos, de <em>bilanx</em>). Equilibrio = encontrar el punto de igualdad en la balanza entre defecto y exceso.</p>
+    <div class="g2">
+      <div class="highlight green"><strong>Templanza como búsqueda de la justa medida</strong>"El sobrio desea lo que hay que desear, de la manera que hay que desearlo y en las circunstancias convenientes." — Aristóteles, <em>Ética a Nicómaco</em> 1119b 15-19</div>
+      <div class="highlight amber"><strong>Templanza como virtud de abundancia</strong>Tiene que ver con el <em>cómo</em>, no con el cuánto. La medida es cualitativa, no cuantitativa. No limita sino que es <strong>puente al gozo profundo</strong>.</div>
+    </div>
+    <p style="font-size:13.5px;margin-top:.6rem;">Cuánto mejor escudriñe prudentemente el hombre, mejor sopesará; y cuánto mejor sopese, mejor decidirá la medida justa y necesaria de modo balanceado.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎭 Mitología: Sofrosina vs. Afrodita</div>
+    <div class="g2">
+      <div class="def def-green"><strong>Sofrosina / Sobriedad (romana)</strong>Representa la moderación, sensatez, discreción y autodominio.</div>
+      <div class="def" style="background:var(--red-light);border-color:var(--red);"><strong style="color:var(--red);">Afrodita / Venus (romana)</strong>El desborde y el exceso. Sofrosina está "en guerra" con Afrodita.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📦 Partes de la templanza (clasificación completa)</div>
+    <table class="tbl">
+      <thead><tr><th>Tipo de parte</th><th>Virtudes</th><th>Qué son</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Integrales</strong></td><td>Vergüenza · Honestidad</td><td>Condiciones necesarias pero no suficientes para que se dé esta virtud</td></tr>
+        <tr><td><strong>Subjetivas</strong></td><td>Abstinencia · Sobriedad · Castidad</td><td>Formas de templanza según los placeres que modera (las partes "necesarias")</td></tr>
+        <tr><td><strong>Potenciales 1.ª serie</strong></td><td>Continencia · Humildad · Mansedumbre · Clemencia</td><td>Moderan movimientos y actos <em>internos</em> del alma</td></tr>
+        <tr><td><strong>Potenciales 2.ª serie</strong></td><td>Modestia (que incluye: Estudiosidad · Eutrapelia · Modestia corporal · Modestia en el adorno)</td><td>Moderan movimientos <em>externos</em> y actos corporales</td></tr>
+        <tr><td><strong>Potenciales 3.ª serie</strong></td><td>Parquedad · Simplicidad</td><td>Moderan el uso de cosas <em>externas</em> relacionadas con la persona</td></tr>
+      </tbody>
+    </table>
+    <hr class="sep">
+    <div class="card" style="margin:0;border:none;padding:.5rem 0;">
+      <p style="font-size:14px;"><strong>Pasiones del apetito concupiscible</strong> (que la templanza modera):</p>
+      <table class="tbl" style="margin-top:.5rem;">
+        <thead><tr><th>Ante el bien</th><th>Ante el mal</th><th>Situación</th></tr></thead>
+        <tbody>
+          <tr><td>Amor</td><td>Odio</td><td>Presente</td></tr>
+          <tr><td>Deseo</td><td>Aversión</td><td>No presente / futuro</td></tr>
+          <tr><td>Gozo / Placer</td><td>Tristeza / Dolor</td><td>Ya poseído</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧠 Hedonismo intelectual</div>
+    <p style="font-size:14px;margin-bottom:.5rem;">Búsqueda desordenada de los placeres del intelecto que aleja de la verdad (la templanza también modera este ámbito):</p>
+    <ul class="cl">
+      <li>Busca lo excitante que suavice el aburrimiento</li>
+      <li>Comida liviana, dogmática y categórica, para no pensar</li>
+      <li>Codicia de lo nuevo y último, priorizando la moda sobre la ciencia</li>
+      <li>Vende placer a corto plazo e impide el gozo profundo</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ QUIZ ═══════════ -->
+<section id="s-quiz" class="section">
+  <div class="unit-header" style="margin-top:1.5rem;">
+    <div class="unit-label">Parcial Modelo</div>
+    <h2>Quiz de Ética General — 25 Preguntas</h2>
+  </div>
+
+  <div id="quiz-wrap">
+    <div class="quiz-prog">
+      <span class="quiz-meta" id="qctr">1 / 25</span>
+      <div class="quiz-track"><div class="quiz-fill" id="qbar" style="width:4%"></div></div>
+      <span class="quiz-pts" id="qpts">0 pts</span>
+    </div>
+    <div id="qqs"></div>
+    <div class="qnav">
+      <button class="btn btn-outline" id="bprev" onclick="qnav(-1)">← Anterior</button>
+      <button class="btn" id="bnext" onclick="qnav(1)">Siguiente →</button>
+      <button class="btn btn-amber" id="bfin" onclick="finish()" style="display:none;">Ver resultado 🎓</button>
+    </div>
+  </div>
+
+  <div id="qresult" style="display:none;">
+    <div class="result-card">
+      <h2>Resultado del parcial</h2>
+      <div class="result-score" id="rscore"></div>
+      <div class="result-msg" id="rmsg"></div>
+      <button class="btn" onclick="resetQ()">Volver a intentar</button>
+      <button class="btn btn-outline" style="margin-left:.6rem;" onclick="go('home',document.querySelector('[data-s=home]'))">Repasar notas</button>
+    </div>
+    <div style="margin-top:2rem;">
+      <h3 style="font-family:'Lora',serif;margin-bottom:1rem;">Revisión de respuestas</h3>
+      <div id="rreview"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ── NAVIGATION ──────────────────────────
+function go(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('visible');
+  if (btn) btn.classList.add('active');
+  document.getElementById('hero-block').style.display = (id === 'home') ? '' : 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function acc(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+
+// ── QUIZ DATA ────────────────────────────
+const QS = [
+  { u:"U1 · Definición de Ética",
+    q:"¿Cuál definición incluye correctamente el objeto material y el objeto formal terminativo de la Ética?",
+    o:["La ética es una ciencia especulativa que estudia las costumbres del hombre con el fin de describir su modo de obrar.",
+       "La Ética estudia los actos humanos para determinar su bondad o maldad moral en relación con la norma de esos actos en cuanto ordenados hacia el fin último del hombre.",
+       "La Ética estudia los actos del hombre para determinar si son buenos o malos según convenciones sociales de un determinado tiempo histórico.",
+       "La ética es una rama de la filosofía que busca la perfección del objeto estudiado, usando tanto la razón como la fe."],
+    c:1,
+    e:"El <strong>objeto material</strong> son los <strong>actos humanos</strong> (deliberados y libres). El <strong>objeto formal terminativo</strong> es determinar la <strong>bondad o maldad moral</strong> en relación con la <strong>norma</strong> en cuanto ordenados al <strong>fin último</strong>. El objeto formal motivo es la razón (si se añade la fe → Teología Moral)." },
+
+  { u:"U1 · Actos humanos",
+    q:"¿Qué distingue un 'acto humano' de un 'acto del hombre'?",
+    o:["El acto humano es exclusivamente el moralmente bueno; el acto del hombre puede ser bueno o malo.",
+       "El acto del hombre requiere conciencia y deliberación; el acto humano no.",
+       "El acto humano se realiza con deliberación y libertad, pasa por el centro personal del sujeto; el acto del hombre es automático, sin presencia personal.",
+       "No hay distinción real: ambos se refieren a cualquier actividad del ser humano."],
+    c:2,
+    e:"<strong>Acto humano</strong>: con deliberación y libertad, pasa por el centro personal (hacer un regalo). <strong>Acto del hombre</strong>: automático, sin presencia personal (bostezar, estornudar). Solo los actos <em>humanos</em> son objeto de la ética." },
+
+  { u:"U1 · Visión complexiva",
+    q:"La perspectiva fenomenológica (Mandrioni) describe al hombre como u
